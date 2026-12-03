@@ -188,6 +188,10 @@ func (m *Model) rate(c command.Call) error {
 // info is i and :info: details of the row under the cursor, or of the
 // track that plays.
 func (m *Model) info(command.Call) error {
+	if m.popup != nil && m.popup.info {
+		m.closePopup()
+		return nil
+	}
 	if f := m.top(); m.focus == libraryWindow && f.kind == helpList {
 		return m.helpDetails(f)
 	}
@@ -268,6 +272,7 @@ func (m *Model) info(command.Call) error {
 	add("Starred", yes(lib.IsStarred(it.id)))
 	m.endVisual()
 	m.openPopup(it.name, lines)
+	m.popup.info = true
 	return nil
 }
 

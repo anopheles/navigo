@@ -121,6 +121,9 @@ type popup struct {
 	// draw, as the image may arrive while it is open.
 	cover bool
 	live  func() []string
+	// info makes it track info (or an album's, artist's or Help row's
+	// details): the info key closes it again.
+	info bool
 }
 
 func (m *Model) openPopup(title string, lines []string) {

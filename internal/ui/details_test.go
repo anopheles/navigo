@@ -84,6 +84,12 @@ func TestInfoPopup(t *testing.T) {
 	// With nothing under the cursor, it shows what plays.
 	h.keys("'b'bgg4j<CR><CR>'pi")
 	h.contains("Mile 001")
+	// i closes it again.
+	h.contains("i/q close")
+	h.keys("i")
+	if h.m.popup != nil {
+		t.Errorf("i left info open: %q", h.m.popup.title)
+	}
 }
 
 func TestFileFormat(t *testing.T) {

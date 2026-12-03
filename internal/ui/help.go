@@ -253,6 +253,7 @@ func (m *Model) helpDetails(f *frame) error {
 	lines := []string{keyStyle.Render(r.key) + "  " + r.line, ""}
 	lines = append(lines, wrap(r.desc)...)
 	m.openPopup("Help", lines)
+	m.popup.info = true
 	return nil
 }
 

@@ -706,6 +706,13 @@ func (m *Model) hintLine() string {
 	if m.popup != nil && m.popup.pick != nil {
 		return " " + hint("j/k", "move") + "  " + hint("<CR>", "choose") + "  " + hint("q", "close")
 	}
+	if m.popup != nil && m.popup.info {
+		closeKeys := "q"
+		if ks := m.engine.Table().Keys(keymap.Normal, m.scopes(), "info"); len(ks) > 0 {
+			closeKeys = ks[0] + "/q"
+		}
+		return " " + hint("j/k", "scroll") + "  " + hint(closeKeys, "close")
+	}
 	if m.popup != nil {
 		return " " + hint("j/k", "scroll") + "  " + hint("q", "close")
 	}

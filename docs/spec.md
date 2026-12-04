@@ -250,7 +250,7 @@ keys:
 - **Narrow terminals:** below 100 columns only one window is shown at a time, and `<C-w>w`/`<Tab>` swaps them, as `<C-w>h`/`<C-w>l` choose which.
 - Window widths are fixed.
 
-**Popups** (a Confirmation, track info, the key menu, `:messages`, the playlist popup) appear over both windows. They take the `popup` scope, and `q`/`<Esc>` close them.
+**Popups** (a Confirmation, track info, the key menu, `:messages`, the playlist popup) appear over both windows. They take the `popup` scope, and `q`/`<Esc>` close them. Search (`s`, `:search`) closes one first, as its prompt takes `q` and `<Esc>`.
 
 **Track info** (`i`, `:info`; `i` closes it again, as do `q` and `<Esc>`) shows a track's artists, album, year, track and disc, length, file and plays, rating and star. The file is two lines: `Format  FLAC · 24-bit / 96 kHz · 2304 kbps`, from the server's suffix, bit depth, sample rate and bit rate, leaving out what it doesn't report; and `Path`, the file's path under the music folder, wrapped after a `/` so all of it shows. Navidrome makes the path up from the tags (`Artist/Album/01 - Title.flac`) unless "Report Real Path" is on for navigo's player in its Players settings, or `ND_SUBSONIC_DEFAULTREPORTREALPATH` is set; navigo shows what the server sends and can't tell the two apart. Both come with the library sync and are cached, so they show offline.
 

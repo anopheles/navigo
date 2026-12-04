@@ -216,3 +216,18 @@ func TestRating(t *testing.T) {
 	h.keys("<CR>:rate 2<CR>")
 	h.contains("offline · ratings can be changed once the server is back")
 }
+
+// Search over an open info popup closes it: the prompt takes q and <Esc>,
+// so nothing else could, and the popup would hide the results.
+func TestSearchClosesInfo(t *testing.T) {
+	h := newHarness(t, 120, 40, nil)
+	h.keys("3ji")
+	h.keys("s")
+	if h.m.popup != nil {
+		t.Errorf("s left %q open", h.m.popup.title)
+	}
+	h.keys("<Esc>i:search blue<CR>")
+	if h.m.popup != nil {
+		t.Errorf(":search left %q open", h.m.popup.title)
+	}
+}

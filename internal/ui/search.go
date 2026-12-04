@@ -207,6 +207,9 @@ func (m *Model) searchFrame() *frame {
 // search is 's and :search: with text it searches at once, without it
 // opens the prompt on the last query.
 func (m *Model) search(c command.Call) error {
+	// The prompt takes q and <Esc>, so a popup left open over it could
+	// not be closed; and it would hide the results.
+	m.closePopup()
 	if len(c.Args) > 0 {
 		q := strings.Join(c.Args, " ")
 		m.liveSearch(q)
